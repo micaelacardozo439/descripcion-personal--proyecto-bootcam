@@ -1,0 +1,267 @@
+body {
+  background: linear-gradient(135deg, #EFEFEF 0%, #CECFC9 100%);
+  color: #0A3143; /* color del texto */
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== TÍTULOS ===== */
+.title1 {
+  text-align: center;
+  font-size: 4rem; /* 🔹 más grande */
+  color: #276E90;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 40px 0;
+  position: relative;
+  text-transform: uppercase;
+  cursor: default;
+  animation: aparecer 1.5s ease-out forwards;
+}
+
+
+/* 🔸 Línea decorativa animada debajo del título */
+.title1::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #276E90, #0A3143);
+  border-radius: 2px;
+  transition: width 0.6s ease;
+}
+
+/* 🔹 Efecto hover */
+.title1:hover {
+  color: #0A3143;
+  text-shadow: 0 0 10px rgba(39, 110, 144, 0.5);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}
+
+.title1:hover::after {
+  width: 60%;
+}
+
+/* 🔹 Animación inicial */
+@keyframes aparecer {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.title2 {
+  text-align: center;
+  margin-top: 20px;
+  color: #0A3143;
+}
+
+/* ===== SECCIÓN “ABOUT” ===== */
+.about {
+  background-color: #EFEFEF;
+  padding: 40px 50px;
+  border-radius: 15px;
+  max-width: 1000px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  border: 1px solid #CECFC9;
+  width: 1000px;
+  margin: 40px auto;
+}
+
+.about h2 {
+  color: #0A3143;
+  margin-bottom: 20px;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #276E90;
+  display: inline-block;
+  padding-bottom: 6px;
+}
+
+.about p {
+  color: #0A3143;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-size: 1rem;
+}
+
+/* ===== TARJETAS ===== */
+.contenedor-tarjetas {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.tarjeta {
+  width: 250px;
+  padding: 15px;
+  background-color: #FFFFFF;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(39, 110, 144, 0.15);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(10, 49, 67, 0.3);
+}
+
+.imagen {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== FORMULARIO ===== */
+.formulario {
+  background-color: #EFEFEF;
+  padding: 40px 50px;
+  border-radius: 15px;
+  max-width: 1000px;
+  width: 1000px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid #CECFC9;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0 auto;
+  margin-top: 30px;
+}
+
+.formulario label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #0A3143;
+  text-align: left;
+}
+
+.formulario input[type="text"] {
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: 1px solid #CECFC9;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.formulario input[type="text"]:focus {
+  border-color: #276E90;
+  box-shadow: 0 0 5px rgba(39, 110, 144, 0.4);
+  outline: none;
+}
+
+.formulario button {
+  padding: 12px 20px;
+  background-color: #276E90;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.formulario button:hover {
+  background-color: #0A3143;
+}
+
+/* Contenedor principal: carrusel + explicaciones */
+.carrusel-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  margin: 50px;
+}
+
+/* Carrusel */
+.carrusel-full {
+  position: relative;
+  width: 600px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  background: #EFEFEF;
+}
+
+/* Slides */
+.carrusel-full .slides {
+  display: flex;
+  width: 100%; /* ya no hace falta 300% */
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+
+
+/* Cada slide */
+
+.carrusel-full .slide {
+  flex: 0 0 100%;
+  height: 100%;
+}
+
+.carrusel-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* para que se vea toda la imagen */
+  display: block;
+}
+
+
+
+
+/* Botones */
+.carrusel-full button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #276E90;
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  z-index: 10;
+}
+
+.carrusel-full .prev { left: 15px; }
+.carrusel-full .next { right: 15px; }
+
+.carrusel-full button:hover {
+  background: #0A3143;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Explicaciones */
+.explicaciones {
+  max-width: 300px;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.explicaciones h3 {
+  margin-bottom: 10px;
+}
